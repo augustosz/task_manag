@@ -1,0 +1,41 @@
+<%- include('../partials/head', { title }) %>
+<div class="container-narrow">
+  <h3><%= mode === 'edit' ? 'Editar tarea' : 'Nueva tarea' %></h3>
+  <form id="taskForm" class="form-narrow stack mt-3" data-mode="<%= mode %>" data-task-id="<%= (typeof taskId !== 'undefined' && taskId) ? taskId : '' %>">
+    <div>
+      <label class="form-label">Título</label>
+      <input id="title" class="form-control" required />
+    </div>
+    <div>
+      <label class="form-label">Descripción</label>
+      <textarea id="description" class="form-control" rows="4"></textarea>
+    </div>
+    <div class="row g-3">
+      <div class="col-md-4">
+        <label class="form-label">Estado</label>
+        <select id="status" class="form-select">
+          <option value="todo">Por hacer</option>
+          <option value="in_progress">En progreso</option>
+          <option value="done">Hecha</option>
+        </select>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Prioridad</label>
+        <select id="priority" class="form-select">
+          <option value="low">Baja</option>
+          <option value="medium" selected>Media</option>
+          <option value="high">Alta</option>
+        </select>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Fecha límite</label>
+        <input id="due_date" type="date" class="form-control" />
+      </div>
+    </div>
+  </form>
+  <div class="d-flex justify-content-end mt-3 gap-2">
+    <button form="taskForm" type="submit" class="btn btn-primary"><%= mode === 'edit' ? 'Guardar cambios' : 'Crear' %></button>
+    <a href="/dashboard" class="btn btn-secondary">Cancelar</a>
+  </div>
+</div>
+<%- include('../partials/foot') %>
